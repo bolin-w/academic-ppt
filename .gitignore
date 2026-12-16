@@ -1,0 +1,21 @@
+node_modules/
+render-*/
+*.qa.txt
+*.images.md
+*.pptx
+source/
+~$*
+*.tmp
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# 版权 / 隐私素材：只留本地，不随仓库发布（见 README「不随仓库发布的素材」）
+assets/refs/
+assets/sysu/
+assets/icons/*.png
+examples/*/
+!examples/pillars-of-creation/
+!examples/pillars-of-creation/pillars.pptx
+*.bundle

@@ -1,0 +1,14 @@
+{
+  "name": "academic-ppt",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Editable presentations with reusable layouts and optional institutional themes",
+  "dependencies": {
+    "jszip": "^3.10.2",
+    "pptxgenjs": "^3.12.0"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}
