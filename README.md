@@ -36,17 +36,6 @@ Claude Code 可使用 `~/.claude/skills/academic-ppt`。生成器需要 Node.js 
 - Windows + PowerPoint：`powershell -NoProfile -ExecutionPolicy Bypass -File scripts/render.ps1 -InputFile deck.pptx`
 - 其他环境：安装 LibreOffice，`pip install pymupdf pillow`，再运行 `python scripts/render.py deck.pptx`。两者都输出 `render-<名>/NN.png` 和总览图 `sheet.png`。LibreOffice 的字距与换行和 PowerPoint 略有差异，终检以 PowerPoint 为准。
 
-## 不随仓库发布的素材
-
-出于版权与隐私，下列内容只保留在作者本地，已在 `.gitignore` 中排除：
-
-| 路径 | 内容 | 缺失时 |
-| --- | --- | --- |
-| `assets/icons/*.png` | 用 Windows 自带 Segoe Fluent Icons 渲染的图标（字体授权不允许再分发） | 在 Windows 运行 `python scripts/icons.py` 生成；名字对照 `catalog.json` 随仓库发布 |
-| `assets/sysu/` | 中山大学校徽与校园照片（商标与版权归中山大学） | `theme: 'sysu'` 自动退回主色色块，可用 `override.assets` 指向自备素材 |
-| `assets/refs/` | 他人答辩稿的版式参考截图 | 按 `rules/thinking.md`、`rules/cases.md` 的文字描述与比例排版 |
-| 自有课件、讲稿与原始数据 | 私有材料仅供本地使用 | 可先试用仓库中的天文汇报样例 |
-
 ## 模板解析与交付检查
 
 以下只读工具使用 Python 3.9 及以上版本的标准库，在仓库根目录执行。根据任务选用参数，结果输出为 JSON。
@@ -60,12 +49,6 @@ python -B scripts/review_pages.py examples/pillars-of-creation/pillars.pptx --pe
 
 应用个人字体偏好时可加 `--personal`。检查提示需结合实际渲染复核，详见[合稿、演讲备注与检查](rules/delivery.md)。
 
-## 从旧版升级
-
-- 新建 `new Deck()` 默认使用无校徽的中性主题。需要沿用中大模板的旧脚本请显式指定 `new Deck({ theme: 'sysu' })`。其他机构可从中性主题覆盖品牌素材。
-- 通过 `await deck.save('report.pptx')` 导出。并列条目可在同一文本框内连续编辑，支持原生箭头、方块和勾选项目符号。
-- [个人偏好](rules/personal-style.md) 和 [案例库](rules/cases.md) 可单独使用。版本变化见 [CHANGELOG](CHANGELOG.md)。
-
 ## 许可证
 
-代码与文档以 [MIT](LICENSE) 发布。上表中的第三方素材不在许可范围内。
+代码与文档以 [MIT](LICENSE) 发布。
